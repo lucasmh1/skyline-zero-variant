@@ -6,6 +6,8 @@ This edition focuses on enhanced procedural city generation (techniques inspired
 
 Main production game: [lucasmh1/skyline-zero-android](https://github.com/lucasmh1/skyline-zero-android) (private)
 
+**→ See [SETUP.md](SETUP.md) for exact steps to seed this repo from the main game.**
+
 ## Purpose
 
 - Experiment with denser / more varied procedural city features (building extrusion, facade variation, instanced traffic, etc.) without risking the main Play Store build.
@@ -24,11 +26,10 @@ Main production game: [lucasmh1/skyline-zero-android](https://github.com/lucasmh
 
 ## Recommended development approach
 
-1. Copy the relevant source tree from the main repo into this variant when ready to start real work.
+1. Follow [SETUP.md](SETUP.md) to copy the source tree and set a distinct Android `applicationId`.
 2. Make city-generation changes additive and modular inside `src/game/world/`.
 3. Test thoroughly on desktop (`npm run dev`) before Android builds.
-4. Use a distinct `applicationId` in the Android project so both apps can be installed side-by-side.
-5. Retain MIT attribution for any code adapted from Slop New York.
+4. Retain MIT attribution for any code adapted from Slop New York.
 
 ## License notes
 
