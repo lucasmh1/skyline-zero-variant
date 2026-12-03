@@ -1,15 +1,19 @@
-# AI Studio prompt — city pass only
+# AI Studio prompt — variant only
 
-Paste the block below into Google AI Studio with **two** repos attached:
+Attach **only** these two repos:
 
-1. This game: `lucasmh1/skyline-zero-android` (work on a new branch, not `main`)
-2. Reference only: `mrdoob/slop-newyork` (MIT). Read `PORTING.md`, `js/building-footprints.js`, `js/building-details.js`, and `js/cars.js`. Do not copy the repo in.
+1. `lucasmh1/skyline-zero-variant` — this is the game you edit
+2. `mrdoob/slop-newyork` — read-only reference (MIT)
 
-Do not use the throwaway SKYLINE ZERO preview demo as a base. It is not this game.
+Do **not** open, clone, or edit `lucasmh1/skyline-zero-android`. That is the Play Store game. If a tool offers it, refuse it.
 
 ---
 
-You are editing SKYLINE ZERO, an Android WebView game. Stack is Three.js + TypeScript + WebGL, not WebGPU. The world is built by `createCoastalCityWorld` in `src/game/world/CoastalCityWorld.ts`. It already returns a `CoastalWorldHandle`, merges geometries, owns the ocean, sky, lighting presets, and `StaticBoxCollider` list. The city is the fictional Aurelia coast. Keep that.
+You are inside `lucasmh1/skyline-zero-variant`. It is a separate Android app (`applicationId` `com.skylinezero.variant`). Stack is Three.js + TypeScript + WebGL in a WebView, not WebGPU. The world is `createCoastalCityWorld` in `src/game/world/CoastalCityWorld.ts`. It returns `CoastalWorldHandle`, merges geometries, and already has the Aurelia ocean, sky, lighting presets, and `StaticBoxCollider` list. Keep the coast.
+
+Reference only: `mrdoob/slop-newyork`. Read `PORTING.md`, `js/building-footprints.js`, `js/building-details.js`, `js/cars.js`. Do not copy that repo in. Do not switch to `WebGPURenderer` or TSL. Do not copy `nyc-geodata`, `building-geodata`, or `landmarks.js`. Do not ship Manhattan or OpenStreetMap geometry. If you adapt a substantial chunk of their code, add `THIRD_PARTY_NOTICES.md`:
+
+> Building and traffic techniques adapted from Slop New York, Copyright (c) 2026 Mr.doob, MIT License.
 
 ## Do not touch
 
@@ -21,44 +25,30 @@ You are editing SKYLINE ZERO, an Android WebView game. Stack is Three.js + TypeS
 - `src/game/audio/**`
 - `src/game/ui/**`
 - `src/game/data/catalog.ts`
-- `android/**`, Gradle, `applicationId`
+- `android/**` except you must leave `applicationId` as `com.skylinezero.variant`
 - The signature of `createCoastalCityWorld`
 - The `CoastalWorldHandle` fields already returned
+- Any file in `lucasmh1/skyline-zero-android`
 
-If a change needs one of those files, stop and say so. Do not edit them.
-
-## Do not import from Slop New York
-
-Slop New York is WebGPU + TSL and is built on Manhattan data. Do not:
-
-- switch the renderer to `WebGPURenderer` or add TSL
-- copy `nyc-geodata`, `building-geodata`, `landmarks.js`, or any NYC mesh
-- ship OpenStreetMap or NYC Open Data geometry (those are not MIT)
-
-MIT applies to their **code**. If you adapt a substantial chunk, keep this notice in `THIRD_PARTY_NOTICES.md`:
-
-> Building and traffic techniques adapted from Slop New York, Copyright (c) 2026 Mr.doob, MIT License.
-
-Prefer rewriting the idea in the existing CoastalCityWorld style over pasting their files.
+If a change needs a protected file, stop and say so.
 
 ## The only change
 
-One pass, inside `src/game/world/` only. Add a new module `src/game/world/CityDensityPass.ts` and call it from `createCoastalCityWorld`. Do not rewrite the 170KB world file.
+Add `src/game/world/CityDensityPass.ts` and call it from `createCoastalCityWorld`. Do not rewrite the big world file.
 
-The module should:
+1. Keep the existing streets, shoreline, islands, and pads.
+2. Height-banded facades on current blocks: low storefronts, mid glass, tall lit towers. One canvas texture, repeat UVs, merged geometry. No mesh per building.
+3. A setback box on tall towers, merged into the same band.
+4. Every new solid becomes a `StaticBoxCollider` `{cx, cy, cz, hx, hy, hz}`.
+5. Instanced street traffic on existing roads. One `InstancedMesh`, moved inside the existing `update(dt, elapsed, aircraftPos)`. No per-frame allocations.
+6. Low graphics / software GL: fewer cars, no extra lights.
 
-1. Reuse the existing street grid and shoreline. Do not move the ocean, beach, islands, or landing pads.
-2. Add height-banded facades on the current blocks: low storefronts, mid glass, tall towers with lit windows. Tile a small canvas texture with repeat UVs. No one mesh per building.
-3. Add a setback box on towers above a height threshold, same material, merged into the band geometry.
-4. Register every new solid as a `StaticBoxCollider` with the same `{cx, cy, cz, hx, hy, hz}` shape the flight code already uses.
-5. Add instanced street traffic on existing roads (one `InstancedMesh`, updated in the handle's existing `update(dt, elapsed, aircraftPos)`). Cars must not allocate per frame.
-6. Respect `setQuality` / `isSoftwareGl`: fewer cars and no extra lights on the low preset.
-
-Leave lighting presets, sky shader, and ocean shader alone.
+Leave the sky shader, ocean shader, and lighting presets alone.
 
 ## Done when
 
-- `npm run build` still passes.
-- Flight, camera, missions, and the Android project are unchanged.
-- Draw calls for the new city stay in merged or instanced meshes.
+- The project still builds.
+- Flight, camera, missions, and `applicationId` are unchanged.
+- New city draw calls are merged or instanced.
 - The coast still reads as Aurelia, not Manhattan.
+- Every commit is on `lucasmh1/skyline-zero-variant` only.

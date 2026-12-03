@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Sleek Geometric VTOL Delta Emblem -->
+    <path
+        android:fillColor="#F8FAFC"
+        android:pathData="M54,22 L62,48 L82,66 L76,72 L58,62 L54,84 L50,62 L32,72 L26,66 L46,48 Z" />
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M54,28 L57,49 L54,75 L51,49 Z" />
+</vector>

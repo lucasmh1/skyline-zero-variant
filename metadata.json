@@ -1,0 +1,6 @@
+{
+  "name": "SKYLINE ZERO",
+  "description": "Own the skies. Build your legacy. A 3D futuristic VTOL flying game across a coastal metropolis with Rapier physics, five mission types, 3D aircraft garage, upgrades, and an Android Studio Kotlin WebView project.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,20 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Android Studio / Gradle local outputs & secrets
+android/.gradle/
+android/.idea/
+android/local.properties
+android/keystore.properties
+android/*.jks
+android/*.keystore
+android/build/
+android/app/build/
+android/captures/
+

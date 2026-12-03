@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="skyline_bg">#070A0F</color>
+    <color name="skyline_surface">#0B1019</color>
+    <color name="skyline_accent">#38BDF8</color>
+    <color name="skyline_text">#F8FAFC</color>
+    <color name="skyline_muted">#94A3B8</color>
+</resources>

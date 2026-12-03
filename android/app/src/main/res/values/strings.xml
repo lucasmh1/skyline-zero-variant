@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SKYLINE ZERO Variant</string>
+    <string name="loading_subtitle">OWN THE SKIES · INITIALIZING FLIGHT ENGINE</string>
+    <string name="error_title">Flight Engine Interrupted</string>
+    <string name="retry">Retry Launch</string>
+</resources>
